@@ -11,28 +11,30 @@ public final class Task {
     private final String title;
     private final boolean done;
     private final Instant createdAt;
+    private final Instant updatedAt;
 
-    private Task(UUID id, String title, boolean done, Instant createdAt) {
+    private Task(UUID id, String title, boolean done, Instant createdAt, Instant updatedAt) {
         this.id = id;
         this.title = validate(title);
         this.done = done;
         this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
     }
 
     public static Task create(String title, Instant now) {
-        return new Task(UUID.randomUUID(), title, false, now);
+        return new Task(UUID.randomUUID(), title, false, now, now);
     }
 
-    public static Task restore(UUID id, String title, boolean done, Instant createdAt) {
-        return new Task(id, title, done, createdAt);
+    public static Task restore(UUID id, String title, boolean done, Instant createdAt, Instant updatedAt) {
+        return new Task(id, title, done, createdAt, updatedAt);
     }
 
-    public Task toggle() {
-        return new Task(id, title, !done, createdAt);
+    public Task toggle(Instant now) {
+        return new Task(id, title, !done, createdAt, now);
     }
 
-    public Task rename(String newTitle) {
-        return new Task(id, newTitle, done, createdAt);
+    public Task rename(String newTitle, Instant now) {
+        return new Task(id, newTitle, done, createdAt, now);
     }
 
     private static String validate(String title) {
@@ -60,5 +62,9 @@ public final class Task {
 
     public Instant createdAt() {
         return createdAt;
+    }
+
+    public Instant updatedAt() {
+        return updatedAt;
     }
 }

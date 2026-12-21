@@ -37,20 +37,28 @@ module.exports = defineConfig([
     files: ['src/app/domain/**/*.ts'],
     ignores: ['**/*.spec.ts'],
     rules: {
-      'no-restricted-imports': ['error', { patterns: ['@angular/*', '**/application/*', '**/infrastructure/*', '**/presentation/*'] }],
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            { regex: '^(?!rxjs$|\\.)', message: 'domain: seul rxjs est autorisé comme dépendance externe.' },
+            { group: ['**/application/*', '**/infrastructure/*', '**/presentation/*'], message: 'domain ne dépend d\'aucune autre couche.' },
+          ],
+        },
+      ],
     },
   },
   {
     files: ['src/app/application/**/*.ts'],
     ignores: ['**/*.spec.ts'],
     rules: {
-      'no-restricted-imports': ['error', { patterns: ['**/infrastructure/*', '**/presentation/*'] }],
+      'no-restricted-imports': ['error', { patterns: ['**/infrastructure/*', '**/presentation/*', 'zod'] }],
     },
   },
   {
     files: ['src/app/presentation/**/*.ts'],
     rules: {
-      'no-restricted-imports': ['error', { patterns: ['**/infrastructure/*'] }],
+      'no-restricted-imports': ['error', { patterns: ['**/infrastructure/*', 'zod'] }],
     },
   },
   {

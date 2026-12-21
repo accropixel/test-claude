@@ -37,10 +37,10 @@ class JpaTaskRepository implements TaskRepository {
     }
 
     private static TaskEntity toEntity(Task task) {
-        return new TaskEntity(task.id(), task.title(), task.done(), task.createdAt());
+        return new TaskEntity(task.id(), task.title(), task.done(), task.createdAt(), task.updatedAt());
     }
 
     private static Task  toDomain(TaskEntity entity) {
-        return Task.restore(entity.getId(), entity.getTitle(), entity.isDone(), entity.getCreatedAt());
+        return Task.restore(entity.getId(), entity.getTitle(), entity.isDone(), entity.getCreatedAt(), entity.getUpdatedAt());
     }
 }

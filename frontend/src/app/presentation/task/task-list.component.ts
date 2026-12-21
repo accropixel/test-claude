@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { TaskStore } from '../application/task.store';
+import { TaskStore } from '../../application/task/task.store';
 
 @Component({
   selector: 'app-task-list',

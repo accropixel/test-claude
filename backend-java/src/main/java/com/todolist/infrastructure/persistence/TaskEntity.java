@@ -24,14 +24,18 @@ class TaskEntity {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Column(name = "updated_at", nullable = false)
+    private Instant updatedAt;
+
     protected TaskEntity() {
     }
 
-    TaskEntity(UUID id, String title, boolean done, Instant createdAt) {
+    TaskEntity(UUID id, String title, boolean done, Instant createdAt, Instant updatedAt) {
         this.id = id.toString();
         this.title = title;
         this.done = done;
         this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
     }
 
     UUID getId() {
@@ -48,5 +52,9 @@ class TaskEntity {
 
     Instant getCreatedAt() {
         return createdAt;
+    }
+
+    Instant getUpdatedAt() {
+        return updatedAt;
     }
 }

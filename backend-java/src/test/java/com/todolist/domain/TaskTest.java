@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 class TaskTest {
 
     private static final Instant NOW = Instant.parse("2026-01-01T00:00:00Z");
+    private static final Instant LATER = Instant.parse("2026-01-02T00:00:00Z");
 
     @Test
     void newTaskIsNotDoneAndTitleIsTrimmed() {
@@ -18,6 +19,7 @@ class TaskTest {
         assertEquals("acheter du pain", task.title());
         assertFalse(task.done());
         assertEquals(NOW, task.createdAt());
+        assertEquals(NOW, task.updatedAt());
     }
 
     @Test
@@ -33,7 +35,15 @@ class TaskTest {
     @Test
     void toggleFlipsStatusWithoutMutating() {
         Task task = Task.create("x", NOW);
-        assertTrue(task.toggle().done());
+        assertTrue(task.toggle(LATER).done());
         assertFalse(task.done());
+    }
+
+    @Test
+    void toggleAndRenameBumpUpdatedAtOnly() {
+        Task task = Task.create("x", NOW);
+        assertEquals(LATER, task.toggle(LATER).updatedAt());
+        assertEquals(LATER, task.rename("y", LATER).updatedAt());
+        assertEquals(NOW, task.rename("y", LATER).createdAt());
     }
 }

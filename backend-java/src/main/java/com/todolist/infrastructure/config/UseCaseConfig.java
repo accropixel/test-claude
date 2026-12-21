@@ -29,13 +29,13 @@ class UseCaseConfig {
     }
 
     @Bean
-    ToggleTask toggleTask(TaskRepository repository) {
-        return new ToggleTask(repository);
+    ToggleTask toggleTask(TaskRepository repository, Clock clock) {
+        return new ToggleTask(repository, clock);
     }
 
     @Bean
-    UpdateTask updateTask(TaskRepository repository) {
-        return new UpdateTask(repository);
+    UpdateTask updateTask(TaskRepository repository, Clock clock) {
+        return new UpdateTask(repository, clock);
     }
 
     @Bean

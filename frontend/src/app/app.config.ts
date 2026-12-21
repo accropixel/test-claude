@@ -1,12 +1,15 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
-import { TaskGateway } from './domain/task.gateway';
-import { HttpTaskGateway } from './infrastructure/http-task.gateway';
+import { NotificationAbstractService } from './domain/shared/notification.abstract-service';
+import { TaskAbstractGateway } from './domain/task/gateway/task.abstract-gateway';
+import { NotificationService } from './infrastructure/shared/notification.service';
+import { TaskGateway } from './infrastructure/task/task.gateway';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
-    { provide: TaskGateway, useClass: HttpTaskGateway },
+    { provide: NotificationAbstractService, useClass: NotificationService },
+    { provide: TaskAbstractGateway, useClass: TaskGateway },
   ],
 };
