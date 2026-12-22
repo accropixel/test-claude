@@ -11,4 +11,4 @@
 - Chaque feature a au moins un test `@Tag("smoke")` ; `-Dgroups=smoke` les lance pour toutes les features (le tag s'applique par classe ou par méthode).
 - Jeu simple : `@Tag("smoke")` (`TaskSmokeTest`, parcours nominal contrôleur → cas d'usage → H2). `./mvnw test -Dgroups=smoke`.
 - Jeu complet : `./mvnw test` (inclut le simple) : domain, cas d'usage (`InMemoryTaskRepository`), persistence (`@DataJpaTest`), API (`TaskApiTest`).
-- `TaskApiTest` est organisé par route (`@Nested` + `@DisplayName`, ex. `[Read] get list of task`), puis par catégorie `[Call]`, `[Response]`, `[Notification]`, `[Error]`. Il échoue si une exception gérée par `ApiExceptionHandler` n'a pas de cas d'erreur. Miroir frontend : `testing/task.api-errors.ts`.
+- `TaskApiTest` est organisé par route (`@Nested` + `@DisplayName`, ex. `[Read] get list of task`), puis par catégorie `[Call]`, `[Response]`, `[Notification]`, `[Error]`. Il échoue si une exception gérée par `ApiExceptionHandler` n'a pas de cas d'erreur. Il échoue aussi si une erreur de `contract/api-errors.json` (partagé avec le frontend) n’a pas de cas (sauf 500).

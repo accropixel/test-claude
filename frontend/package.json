@@ -12,7 +12,8 @@
     "test:gateway": "ng test --configuration gateway",
     "test:schema": "ng test --configuration schema",
     "test:all": "ng test --configuration all",
-    "lint": "ng lint"
+    "check:specs": "node scripts/check-specs.mjs",
+    "lint": "ng lint && npm run check:specs"
   },
   "private": true,
   "packageManager": "npm@11.12.1",

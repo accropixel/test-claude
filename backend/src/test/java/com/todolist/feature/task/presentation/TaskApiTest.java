@@ -15,6 +15,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.jayway.jsonpath.JsonPath;
 import com.todolist.feature.task.application.port.TaskNotFoundException;
 import com.todolist.feature.task.domain.InvalidTaskException;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -39,7 +40,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 // Jeu complet de l'API, organisé comme task.gateway.spec.ts : route, puis [Call] [Response] [Notification] [Error].
-// Miroir frontend de l'inventaire des erreurs : testing/task.api-errors.ts.
+// Inventaire des erreurs partagé avec le frontend : contract/api-errors.json.
 @SpringBootTest
 @AutoConfigureMockMvc
 @TestPropertySource(properties = "spring.datasource.url=jdbc:h2:mem:api")
@@ -331,6 +332,23 @@ class TaskApiTest {
                 .map(a -> (Integer) a.get()[2])
                 .collect(Collectors.toSet());
         assertTrue(testedStatuses.containsAll(HANDLED.values()));
+    }
+
+    @Test
+    @DisplayName("every known API error of the contract has an error case, except 500")
+    void coversTheSharedContract() throws Exception {
+        Map<String, Stream<Arguments>> tested = Map.of(
+                "list", Stream.<Arguments>empty(),
+                "create", createErrors(),
+                "update", updateErrors(),
+                "toggle", idErrors(),
+                "remove", idErrors());
+        for (var route : tested.entrySet()) {
+            Set<Integer> expected = JsonPath.<java.util.List<Integer>>read(Path.of("../contract/api-errors.json").toFile(), "$." + route.getKey())
+                    .stream().filter(status -> status != 500).collect(Collectors.toSet());
+            Set<Integer> covered = route.getValue().map(a -> (Integer) a.get()[2]).collect(Collectors.toSet());
+            assertEquals(expected, covered, route.getKey());
+        }
     }
 
     // Arguments : cause, corps (ou id), statut attendu, message présent.

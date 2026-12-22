@@ -292,6 +292,7 @@ describe('TaskGateway', () => {
     });
 
     describe('[Error]', () => {
+      httpError(toggle, 400, 'the id is not a UUID');
       httpError(toggle, 404, 'the task does not exist');
       httpError(toggle, 500, 'the server fails');
       networkError(toggle);
@@ -322,6 +323,7 @@ describe('TaskGateway', () => {
     });
 
     describe('[Error]', () => {
+      httpError(remove, 400, 'the id is not a UUID');
       httpError(remove, 404, 'the task does not exist');
       httpError(remove, 500, 'the server fails');
       networkError(remove);
