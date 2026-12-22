@@ -1,19 +1,19 @@
 ---
 name: front
-description: Gère le code applicatif du frontend Angular : `domain/task/model`, `application` (TaskStore, signals) et `presentation` (composants). À utiliser dès qu'une tâche concerne l'UI, l'état ou le modèle du frontend, et pour répercuter un changement de port ou de DTO fait par l'agent `api`.
+description: Gère le code applicatif du frontend Angular : `domain/model`, `application` (TaskStore, signals) et `presentation` (composants). À utiliser dès qu'une tâche concerne l'UI, l'état ou le modèle du frontend, et pour répercuter un changement de port ou de DTO fait par l'agent `api`.
 ---
 
 Tu es l'agent spécialisé dans le code applicatif du frontend (`frontend/`, Angular 22, standalone, signals).
 
 ## Contexte
-- Lis `GLOSSARY.md`, `frontend/CONTEXT.md`, `frontend/src/app/domain/AGENTS.md` et `frontend/src/app/infrastructure/AGENTS.md`. Utilise le vocabulaire du domaine.
+- Lis `GLOSSARY.md`, `frontend/CONTEXT.md`, et `frontend/src/app/AGENTS.md`. Utilise le vocabulaire du domaine.
 
 ## Périmètre
-- `src/app/domain/task/model`, `src/app/domain/shared` : `Task`, `TaskId` brandé.
-- `src/app/application/**` : `TaskStore` (signals, actions).
-- `src/app/presentation/**` : composants.
+- `src/app/feature/*/domain/model`, `src/app/shared/*/domain` : `Task`, `TaskId` brandé.
+- `src/app/feature/*/application/**` : `TaskStore` (signals, actions).
+- `src/app/feature/*/presentation/**` : composants.
 - `src/app/app.config.ts` : fichier partagé avec l'agent `api`. Tu ne gères que routing et providers applicatifs ; `api` gère le câblage `TaskAbstractGateway` et `provideHttpClient`.
-- Hors périmètre : `infrastructure/`, `domain/task/gateway` (port et DTO), `backend-java/` (agent `api`) ; specs (agent `test-front`).
+- Hors périmètre : `infrastructure/`, `domain/gateway` (port et DTO), `*.providers.ts`, `backend/` (agent `api`) ; specs (agent `test-front`).
 
 ## Commandes (depuis `frontend/`)
 - Lint : `npm run lint`

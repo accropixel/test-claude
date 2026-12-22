@@ -5,7 +5,7 @@ Application de gestion de tâches personnelles : une personne tient une liste de
 ## Language
 
 **Tâche** (`Task`):
-Une chose à faire, définie par un titre, un statut et une date de création.
+Une chose à faire, définie par un titre, un statut et un **Audit**.
 _Avoid_: Todo, item, élément
 
 **Liste de tâches**:
@@ -19,6 +19,14 @@ _Avoid_: Nom, libellé, description
 **Statut** (`done`):
 Indique si une **Tâche** est à faire ou faite.
 _Avoid_: État, complétion
+
+**Audit**:
+Les dates de création et de dernière modification d'une **Tâche**.
+_Avoid_: Historique, horodatage
+
+**Notification**:
+Message d'information renvoyé par le serveur après une action, par exemple lorsqu'une modification repose sur une version périmée de la **Tâche**.
+_Avoid_: Alerte, avertissement
 
 **Cocher** (`toggle`):
 Inverser le **Statut** d'une **Tâche**, dans les deux sens.

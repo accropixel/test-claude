@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TaskListComponent } from './presentation/task/task-list.component';
+import { TaskListComponent } from './feature/task.f/presentation/task-list.component';
 
 @Component({
   selector: 'app-root',

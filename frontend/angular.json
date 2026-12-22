@@ -69,7 +69,32 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "watch": false
+          },
+          "configurations": {
+            "default": {
+              "include": ["**/*.spec.ts"],
+              "exclude": ["**/*.smoke.spec.ts"]
+            },
+            "all": {
+              "include": ["**/*.spec.ts"]
+            },
+            "gateway": {
+              "include": ["**/*.gateway.spec.ts"]
+            },
+            "schema": {
+              "include": ["**/*.schema.spec.ts"]
+            },
+            "presentation": {
+              "include": ["**/*.presentation.spec.ts"]
+            },
+            "smoke": {
+              "include": ["**/*.smoke.spec.ts"]
+            }
+          },
+          "defaultConfiguration": "default"
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",
