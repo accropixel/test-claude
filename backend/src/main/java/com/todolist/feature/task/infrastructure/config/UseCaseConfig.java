@@ -14,9 +14,12 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 class UseCaseConfig {
 
+    // La base garde la microseconde : une horloge plus fine romprait l'égalité après relecture.
+    private static final Duration DATABASE_PRECISION = Duration.ofNanos(1_000);
+
     @Bean
     Clock clock() {
-        return Clock.tick(Clock.systemUTC(), Duration.ofNanos(1_000)); // précision de la base : la microseconde
+        return Clock.tick(Clock.systemUTC(), DATABASE_PRECISION);
     }
 
     @Bean

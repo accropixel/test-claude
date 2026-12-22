@@ -40,12 +40,14 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 // Jeu complet de l'API, organisé comme task.gateway.spec.ts : route, puis [Call] [Response] [Notification] [Error].
-// Inventaire des erreurs partagé avec le frontend : contract/api-errors.json.
+// Inventaire des erreurs partagé avec le frontend : contract/api-errors.json (tests lancés depuis backend/).
 @SpringBootTest
 @AutoConfigureMockMvc
 @TestPropertySource(properties = "spring.datasource.url=jdbc:h2:mem:api")
 @DisplayName("TaskController")
 class TaskApiTest {
+
+    private static final java.io.File CONTRACT = Path.of("../contract/api-errors.json").toFile();
 
     private static final String ISO_INSTANT = "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$";
     private static final String UNKNOWN = UUID.randomUUID().toString();
@@ -344,7 +346,7 @@ class TaskApiTest {
                 "toggle", idErrors(),
                 "remove", idErrors());
         for (var route : tested.entrySet()) {
-            Set<Integer> expected = JsonPath.<java.util.List<Integer>>read(Path.of("../contract/api-errors.json").toFile(), "$." + route.getKey())
+            Set<Integer> expected = JsonPath.<java.util.List<Integer>>read(CONTRACT, "$." + route.getKey())
                     .stream().filter(status -> status != 500 && status != 409).collect(Collectors.toSet());
             Set<Integer> covered = route.getValue().map(a -> (Integer) a.get()[2]).collect(Collectors.toSet());
             assertEquals(expected, covered, route.getKey());

@@ -10,7 +10,7 @@ Tu es l'agent spécialisé dans l'API : `backend/` et la couche `infrastructure`
 - `backend` fait foi pour le contrat.
 
 ## Périmètre
-- `backend/` : `TaskController`, DTO, `ApiExceptionHandler`, CORS (`WebConfig`), persistence, migrations Flyway, tests Java.
+- `backend/` : `TaskController`, DTO, `TaskExceptionHandler`, `shared/web` (`WebExceptionHandler`, CORS), contrat d'erreurs `contract/api-errors.json`, persistence, migrations Flyway, tests Java.
 - `frontend/src/app/feature/*/infrastructure/**` : `TaskGateway`, schémas Zod, mappers, et son spec (`task.gateway.spec.ts`).
 - `frontend/src/app/feature/*/domain/gateway/**` : port `TaskAbstractGateway`, `task.create-dto.ts`, `task.update-dto.ts`.
 - `frontend/src/app/app.config.ts` : fichier partagé avec l'agent `front`. Tu ne gères que le câblage `TaskAbstractGateway` → `TaskGateway` et `provideHttpClient` ; signale tout changement qui l'impacte.

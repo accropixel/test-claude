@@ -8,7 +8,7 @@ import { TaskStore } from '../application/task.store';
 
     <form data-testid="task-form" (submit)="add($event, input)">
       <input #input data-testid="task-title-input" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche" />
-      <button type="submit">Ajouter</button>
+      <button type="submit" data-testid="task-add-button">Ajouter</button>
     </form>
 
     @if (store.error(); as error) {

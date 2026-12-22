@@ -25,8 +25,12 @@ Les dates de création et de dernière modification d'une **Tâche**.
 _Avoid_: Historique, horodatage
 
 **Notification**:
-Message d'information renvoyé par le serveur après une action, par exemple lorsqu'une modification repose sur une version périmée de la **Tâche**.
+Message d'information renvoyé par le serveur après une action, par exemple lorsqu'une modification repose sur des données périmées de la **Tâche** (son **Audit** a changé depuis).
 _Avoid_: Alerte, avertissement
+
+**Conflit**:
+Refus d'une écriture parce que la **Tâche** a été modifiée au même instant par une autre requête. Distinct de la **Notification** de données périmées, qui n'empêche pas l'écriture.
+_Avoid_: Collision, erreur de version
 
 **Cocher** (`toggle`):
 Inverser le **Statut** d'une **Tâche**, dans les deux sens.

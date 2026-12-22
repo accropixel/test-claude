@@ -19,9 +19,11 @@ Les deux projets sont organisés par feature (`feature/task`, `shared/*`), chaqu
 ## État
 - Tests, lint et build verts pour chaque projet.
 - Le lien frontend et backend n'a pas été testé dans un navigateur.
-- Rien n'est commité.
-- Non traité : Docker, CI, proxy de développement.
+- CI GitHub Actions (`.github/workflows/ci.yml`) : lint, tests et build des deux projets.
+- Erreurs HTTP inventoriées dans `contract/api-errors.json`, vérifiées des deux côtés.
+- Non traité : Docker, proxy de développement.
 
 ## Fichiers utiles
 - `GLOSSARY.md` : langage du domaine.
+- `contract/` : contrat d'erreurs partagé entre backend et frontend.
 - `temp/handoff/` : notes de passage de relais (ignoré par git).
