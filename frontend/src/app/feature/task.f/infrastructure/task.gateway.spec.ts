@@ -253,6 +253,7 @@ describe('TaskGateway', () => {
     describe('[Error]', () => {
       httpError(update, 400, 'the title or the audit is invalid');
       httpError(update, 404, 'the task does not exist');
+      httpError(update, 409, 'the task was modified in parallel');
       httpError(update, 500, 'the server fails');
       networkError(update);
       invalidTaskResponses(update);
@@ -294,6 +295,7 @@ describe('TaskGateway', () => {
     describe('[Error]', () => {
       httpError(toggle, 400, 'the id is not a UUID');
       httpError(toggle, 404, 'the task does not exist');
+      httpError(toggle, 409, 'the task was modified in parallel');
       httpError(toggle, 500, 'the server fails');
       networkError(toggle);
       invalidTaskResponses(toggle);

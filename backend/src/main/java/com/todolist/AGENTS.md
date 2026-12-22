@@ -16,8 +16,10 @@
 ## Erreurs
 - Les exceptions métier vivent dans `domain/exception/` de leur feature (`TaskNotFoundException` → 404, `InvalidTaskException` → 400).
 - Chaque feature a son `<Feature>ExceptionHandler` dans `presentation/` ; les erreurs web génériques (JSON mal formé, id non-UUID, méthode non supportée) sont dans `shared/web/presentation/WebExceptionHandler`.
+- Verrou optimiste : `Task.version` ↔ `@Version` (V4). Un `updatedAt` périmé reste un simple avertissement (`STALE_UPDATE`) ; deux écritures vraiment simultanées donnent un 409 (`OptimisticLockingFailureException`, géré dans `WebExceptionHandler`).
 - Toutes les erreurs sont des `ProblemDetail` (RFC 9457, `application/problem+json`) : `status`, `title`, `detail`.
 
 ## Exploitation
 - `/actuator/health` (seul endpoint actuator exposé) ; Swagger UI : http://localhost:8080/swagger-ui.html, OpenAPI : `/v3/api-docs`.
 - Les identifiants sont des `UUID` natifs en base (migration V3).
+- Profils : `dev` par défaut (console H2 active) ; en production `SPRING_PROFILES_ACTIVE=prod` (console coupée). Base configurable par `TODOLIST_DB_URL`, `TODOLIST_DB_USER`, `TODOLIST_DB_PASSWORD`.

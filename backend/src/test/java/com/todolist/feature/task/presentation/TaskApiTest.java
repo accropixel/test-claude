@@ -335,7 +335,7 @@ class TaskApiTest {
     }
 
     @Test
-    @DisplayName("every known API error of the contract has an error case, except 500")
+    @DisplayName("every known API error of the contract has an error case, except 500 and 409 (TaskConflictApiTest)")
     void coversTheSharedContract() throws Exception {
         Map<String, Stream<Arguments>> tested = Map.of(
                 "list", Stream.<Arguments>empty(),
@@ -345,7 +345,7 @@ class TaskApiTest {
                 "remove", idErrors());
         for (var route : tested.entrySet()) {
             Set<Integer> expected = JsonPath.<java.util.List<Integer>>read(Path.of("../contract/api-errors.json").toFile(), "$." + route.getKey())
-                    .stream().filter(status -> status != 500).collect(Collectors.toSet());
+                    .stream().filter(status -> status != 500 && status != 409).collect(Collectors.toSet());
             Set<Integer> covered = route.getValue().map(a -> (Integer) a.get()[2]).collect(Collectors.toSet());
             assertEquals(expected, covered, route.getKey());
         }

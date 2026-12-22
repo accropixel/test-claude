@@ -13,29 +13,32 @@ public final class Task {
     private final boolean done;
     private final Instant createdAt;
     private final Instant updatedAt;
+    // Numéro de version lu en base ; null tant que la tâche n'a jamais été enregistrée. Sert au verrou optimiste.
+    private final Long version;
 
-    private Task(UUID id, String title, boolean done, Instant createdAt, Instant updatedAt) {
+    private Task(UUID id, String title, boolean done, Instant createdAt, Instant updatedAt, Long version) {
         this.id = id;
         this.title = validate(title);
         this.done = done;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+        this.version = version;
     }
 
     public static Task create(String title, Instant now) {
-        return new Task(UUID.randomUUID(), title, false, now, now);
+        return new Task(UUID.randomUUID(), title, false, now, now, null);
     }
 
-    public static Task restore(UUID id, String title, boolean done, Instant createdAt, Instant updatedAt) {
-        return new Task(id, title, done, createdAt, updatedAt);
+    public static Task restore(UUID id, String title, boolean done, Instant createdAt, Instant updatedAt, Long version) {
+        return new Task(id, title, done, createdAt, updatedAt, version);
     }
 
     public Task toggle(Instant now) {
-        return new Task(id, title, !done, createdAt, now);
+        return new Task(id, title, !done, createdAt, now, version);
     }
 
     public Task rename(String newTitle, Instant now) {
-        return new Task(id, newTitle, done, createdAt, now);
+        return new Task(id, newTitle, done, createdAt, now, version);
     }
 
     private static String validate(String title) {
@@ -67,5 +70,9 @@ public final class Task {
 
     public Instant updatedAt() {
         return updatedAt;
+    }
+
+    public Long version() {
+        return version;
     }
 }

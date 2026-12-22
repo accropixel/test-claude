@@ -4,6 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -26,15 +27,19 @@ class TaskEntity {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    @Version
+    private Long version;
+
     protected TaskEntity() {
     }
 
-    TaskEntity(UUID id, String title, boolean done, Instant createdAt, Instant updatedAt) {
+    TaskEntity(UUID id, String title, boolean done, Instant createdAt, Instant updatedAt, Long version) {
         this.id = id;
         this.title = title;
         this.done = done;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+        this.version = version;
     }
 
     UUID getId() {
@@ -55,5 +60,9 @@ class TaskEntity {
 
     Instant getUpdatedAt() {
         return updatedAt;
+    }
+
+    Long getVersion() {
+        return version;
     }
 }

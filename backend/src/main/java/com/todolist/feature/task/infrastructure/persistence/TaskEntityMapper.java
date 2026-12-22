@@ -8,11 +8,11 @@ final class TaskEntityMapper {
     }
 
     static TaskEntity toEntity(Task task) {
-        return new TaskEntity(task.id(), task.title(), task.done(), task.createdAt(), task.updatedAt());
+        return new TaskEntity(task.id(), task.title(), task.done(), task.createdAt(), task.updatedAt(), task.version());
     }
 
     static Task toDomain(TaskEntity entity) {
         return Task.restore(
-                entity.getId(), entity.getTitle(), entity.isDone(), entity.getCreatedAt(), entity.getUpdatedAt());
+                entity.getId(), entity.getTitle(), entity.isDone(), entity.getCreatedAt(), entity.getUpdatedAt(), entity.getVersion());
     }
 }
