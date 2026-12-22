@@ -7,6 +7,7 @@ import com.todolist.feature.task.application.port.TaskRepository;
 import com.todolist.feature.task.application.usecase.ToggleTask;
 import com.todolist.feature.task.application.usecase.UpdateTask;
 import java.time.Clock;
+import java.time.Duration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -15,7 +16,7 @@ class UseCaseConfig {
 
     @Bean
     Clock clock() {
-        return Clock.systemUTC();
+        return Clock.tick(Clock.systemUTC(), Duration.ofNanos(1_000)); // précision de la base : la microseconde
     }
 
     @Bean
