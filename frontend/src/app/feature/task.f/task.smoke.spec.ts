@@ -5,13 +5,14 @@ import { NotificationAbstractService } from '../../shared/notification.f/domain/
 import { TaskStore } from './application/task.store';
 import { mockTaskId, mockTaskListResponse, mockTaskResponse, mockTaskUrl } from './testing/task.mock';
 import { TaskListComponent } from './presentation/task-list.component';
+import { taskView } from './testing/task.selectors';
 import { provideTask } from './task.providers';
 
 // Jeu simple : cas nominaux seulement, composant → store → gateway → HTTP simulé.
 // Même organisation que task.gateway.spec.ts ; [Notification] et [Error] sont dans le jeu complet.
 describe('Task smoke', () => {
   let http: HttpTestingController;
-  let el: HTMLElement;
+  let view: ReturnType<typeof taskView>;
   let render: () => void;
 
   const open = (): void => {
@@ -25,7 +26,7 @@ describe('Task smoke', () => {
     });
     http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(TaskListComponent);
-    el = fixture.nativeElement;
+    view = taskView(fixture.nativeElement);
     render = () => fixture.detectChanges();
     render();
   };
@@ -40,8 +41,8 @@ describe('Task smoke', () => {
 
   describe('[Create] create a task', () => {
     const submit = (): void => {
-      (el.querySelector('input:not([type=checkbox])') as HTMLInputElement).value = 'écrire';
-      el.querySelector('form')!.dispatchEvent(new Event('submit'));
+      view.titleInput().value = 'écrire';
+      view.form().dispatchEvent(new Event('submit'));
     };
 
     it('[Call] sends POST with the title', () => {
@@ -57,8 +58,8 @@ describe('Task smoke', () => {
       submit();
       http.expectOne({ method: 'POST', url: mockTaskUrl }).flush(mockTaskResponse);
       render();
-      expect(el.querySelector('li span')?.textContent).toBe('écrire');
-      expect(el.textContent).toContain('1 tâche(s) restante(s)');
+      expect(view.rowTitles()[0]).toBe('écrire');
+      expect(view.remaining()?.textContent).toBe('1 tâche(s) restante(s)');
     });
   });
 
@@ -70,7 +71,7 @@ describe('Task smoke', () => {
 
     it('[Response] shows the tasks', () => {
       start([mockTaskResponse]);
-      expect(el.querySelector('li span')?.textContent).toBe('écrire');
+      expect(view.rowTitles()[0]).toBe('écrire');
     });
   });
 
@@ -88,13 +89,13 @@ describe('Task smoke', () => {
       TestBed.inject(TaskStore).rename(mockTaskId, 'nouveau');
       http.expectOne({ method: 'PUT', url: `${mockTaskUrl}/1` }).flush({ ...mockTaskResponse, title: 'nouveau' });
       render();
-      expect(el.querySelector('li span')?.textContent).toBe('nouveau');
+      expect(view.rowTitles()[0]).toBe('nouveau');
     });
   });
 
   describe('[Update] toggle a task', () => {
     const check = (): void => {
-      el.querySelector('input[type=checkbox]')!.dispatchEvent(new Event('change'));
+      view.checkbox().dispatchEvent(new Event('change'));
     };
 
     it('[Call] sends PATCH on /toggle', () => {
@@ -108,13 +109,13 @@ describe('Task smoke', () => {
       check();
       http.expectOne({ method: 'PATCH', url: `${mockTaskUrl}/1/toggle` }).flush({ ...mockTaskResponse, done: true });
       render();
-      expect(el.querySelector('li')?.classList).toContain('done');
-      expect(el.textContent).toContain('0 tâche(s) restante(s)');
+      expect(view.rows()[0].classList).toContain('done');
+      expect(view.remaining()?.textContent).toBe('0 tâche(s) restante(s)');
     });
   });
 
   describe('[Delete] delete a task', () => {
-    const click = (): void => (el.querySelector('li button') as HTMLButtonElement).click();
+    const click = (): void => view.deleteButton().click();
 
     it('[Call] sends DELETE', () => {
       start([mockTaskResponse]);
@@ -127,7 +128,7 @@ describe('Task smoke', () => {
       click();
       http.expectOne({ method: 'DELETE', url: `${mockTaskUrl}/1` }).flush(null);
       render();
-      expect(el.textContent).toContain('Aucune tâche');
+      expect(view.empty()).not.toBeNull();
     });
   });
 });
