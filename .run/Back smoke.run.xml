@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Back smoke" type="JUnit" factoryName="JUnit">
+    <module name="todolist" />
+    <option name="MAIN_CLASS_NAME" value="" />
+    <option name="PACKAGE_NAME" value="com.todolist" />
+    <option name="TEST_OBJECT" value="com.intellij.execution.junit.TagsPattern" />
+    <option name="PATTERN" value="smoke" />
+    <option name="WORKING_DIRECTORY" value="$MODULE_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
