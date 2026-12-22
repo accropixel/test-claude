@@ -5,14 +5,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.todolist.feature.task.application.port.TaskNotFoundException;
+import com.todolist.feature.task.domain.exception.TaskNotFoundException;
 import com.todolist.feature.task.application.usecase.CreateTask;
 import com.todolist.feature.task.application.usecase.DeleteTask;
 import com.todolist.feature.task.application.usecase.ListTasks;
 import com.todolist.feature.task.application.usecase.ToggleTask;
 import com.todolist.feature.task.application.usecase.UpdateTask;
 import com.todolist.feature.task.application.usecase.UpdateTaskResult;
-import com.todolist.feature.task.domain.InvalidTaskException;
+import com.todolist.feature.task.domain.exception.InvalidTaskException;
 import com.todolist.feature.task.domain.Task;
 import java.time.Clock;
 import java.time.Instant;

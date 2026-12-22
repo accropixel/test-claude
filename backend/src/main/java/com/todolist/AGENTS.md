@@ -11,4 +11,13 @@
 - Chaque feature a au moins un test `@Tag("smoke")` ; `-Dgroups=smoke` les lance pour toutes les features (le tag s'applique par classe ou par méthode).
 - Jeu simple : `@Tag("smoke")` (`TaskSmokeTest`, parcours nominal contrôleur → cas d'usage → H2). `./mvnw test -Dgroups=smoke`.
 - Jeu complet : `./mvnw test` (inclut le simple) : domain, cas d'usage (`InMemoryTaskRepository`), persistence (`@DataJpaTest`), API (`TaskApiTest`).
-- `TaskApiTest` est organisé par route (`@Nested` + `@DisplayName`, ex. `[Read] get list of task`), puis par catégorie `[Call]`, `[Response]`, `[Notification]`, `[Error]`. Il échoue si une exception gérée par `ApiExceptionHandler` n'a pas de cas d'erreur. Il échoue aussi si une erreur de `contract/api-errors.json` (partagé avec le frontend) n’a pas de cas (sauf 500).
+- `TaskApiTest` est organisé par route (`@Nested` + `@DisplayName`, ex. `[Read] get list of task`), puis par catégorie `[Call]`, `[Response]`, `[Notification]`, `[Error]`. Il échoue si une exception gérée par `TaskExceptionHandler` n'a pas de cas d'erreur. Il échoue aussi si une erreur de `contract/api-errors.json` (partagé avec le frontend) n’a pas de cas (sauf 500).
+
+## Erreurs
+- Les exceptions métier vivent dans `domain/exception/` de leur feature (`TaskNotFoundException` → 404, `InvalidTaskException` → 400).
+- Chaque feature a son `<Feature>ExceptionHandler` dans `presentation/` ; les erreurs web génériques (JSON mal formé, id non-UUID, méthode non supportée) sont dans `shared/web/presentation/WebExceptionHandler`.
+- Toutes les erreurs sont des `ProblemDetail` (RFC 9457, `application/problem+json`) : `status`, `title`, `detail`.
+
+## Exploitation
+- `/actuator/health` (seul endpoint actuator exposé) ; Swagger UI : http://localhost:8080/swagger-ui.html, OpenAPI : `/v3/api-docs`.
+- Les identifiants sont des `UUID` natifs en base (migration V3).

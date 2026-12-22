@@ -13,8 +13,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
-import com.todolist.feature.task.application.port.TaskNotFoundException;
-import com.todolist.feature.task.domain.InvalidTaskException;
+import com.todolist.feature.task.domain.exception.TaskNotFoundException;
+import com.todolist.feature.task.domain.exception.InvalidTaskException;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
@@ -52,7 +52,7 @@ class TaskApiTest {
     private static final String STALE_DATE = "2020-01-01T00:00:00Z";
     private static final String CREATED_TITLE_TOO_LONG = "{\"title\":\"" + "a".repeat(201) + "\"}";
 
-    // Exceptions métier gérées par ApiExceptionHandler et statut HTTP attendu.
+    // Exceptions métier gérées par TaskExceptionHandler et statut HTTP attendu.
     private static final Map<Class<? extends Exception>, Integer> HANDLED = Map.of(
             TaskNotFoundException.class, 404,
             InvalidTaskException.class, 400);
@@ -107,8 +107,8 @@ class TaskApiTest {
         class Error {
             @ParameterizedTest(name = "error {2} when {0}")
             @MethodSource("com.todolist.feature.task.presentation.TaskApiTest#createErrors")
-            void errors(String cause, String body, int expected, boolean hasMessage) throws Exception {
-                expectError(mvc.perform(json(post("/api/tasks"), body)), expected, hasMessage);
+            void errors(String cause, String body, int expected) throws Exception {
+                expectError(mvc.perform(json(post("/api/tasks"), body)), expected);
             }
         }
     }
@@ -211,10 +211,10 @@ class TaskApiTest {
         class Error {
             @ParameterizedTest(name = "error {2} when {0}")
             @MethodSource("com.todolist.feature.task.presentation.TaskApiTest#updateErrors")
-            void errors(String cause, String body, int expected, boolean hasMessage) throws Exception {
+            void errors(String cause, String body, int expected) throws Exception {
                 String path = "/api/tasks/" + (cause.contains("unknown") ? UNKNOWN
                         : cause.contains("id is not a UUID") ? "pas-un-uuid" : id(createTask("existante")));
-                expectError(mvc.perform(json(put(path), body)), expected, hasMessage);
+                expectError(mvc.perform(json(put(path), body)), expected);
             }
         }
     }
@@ -264,8 +264,8 @@ class TaskApiTest {
         class Error {
             @ParameterizedTest(name = "error {2} when {0}")
             @MethodSource("com.todolist.feature.task.presentation.TaskApiTest#idErrors")
-            void errors(String cause, String id, int expected, boolean hasMessage) throws Exception {
-                expectError(mvc.perform(patch("/api/tasks/" + id + "/toggle")), expected, hasMessage);
+            void errors(String cause, String id, int expected) throws Exception {
+                expectError(mvc.perform(patch("/api/tasks/" + id + "/toggle")), expected);
             }
         }
     }
@@ -311,16 +311,16 @@ class TaskApiTest {
         class Error {
             @ParameterizedTest(name = "error {2} when {0}")
             @MethodSource("com.todolist.feature.task.presentation.TaskApiTest#idErrors")
-            void errors(String cause, String id, int expected, boolean hasMessage) throws Exception {
-                expectError(mvc.perform(delete("/api/tasks/" + id)), expected, hasMessage);
+            void errors(String cause, String id, int expected) throws Exception {
+                expectError(mvc.perform(delete("/api/tasks/" + id)), expected);
             }
         }
     }
 
     @Test
-    @DisplayName("every exception handled by ApiExceptionHandler has an error case")
+    @DisplayName("every exception handled by TaskExceptionHandler has an error case")
     void everyHandledExceptionIsInTheInventory() {
-        Set<Class<?>> handled = Arrays.stream(ApiExceptionHandler.class.getDeclaredMethods())
+        Set<Class<?>> handled = Arrays.stream(TaskExceptionHandler.class.getDeclaredMethods())
                 .map(m -> m.getAnnotation(ExceptionHandler.class))
                 .filter(a -> a != null)
                 .flatMap(a -> Arrays.stream(a.value()))
@@ -351,37 +351,37 @@ class TaskApiTest {
         }
     }
 
-    // Arguments : cause, corps (ou id), statut attendu, message présent.
+    // Arguments : cause, corps (ou id), statut attendu. Toute erreur est un ProblemDetail (RFC 9457).
     static Stream<Arguments> createErrors() {
         return Stream.of(
-                Arguments.of("the title is blank", "{\"title\":\" \"}", 400, true),
-                Arguments.of("the title is missing", "{}", 400, true),
-                Arguments.of("the title is over 200 characters", CREATED_TITLE_TOO_LONG, 400, true),
-                Arguments.of("the JSON is malformed", "{", 400, false));
+                Arguments.of("the title is blank", "{\"title\":\" \"}", 400),
+                Arguments.of("the title is missing", "{}", 400),
+                Arguments.of("the title is over 200 characters", CREATED_TITLE_TOO_LONG, 400),
+                Arguments.of("the JSON is malformed", "{", 400));
     }
 
     static Stream<Arguments> updateErrors() {
         String date = "\"audit\":{\"updatedAt\":\"2026-01-01T00:00:00Z\"}";
         return Stream.of(
-                Arguments.of("the task is unknown", "{\"title\":\"x\"," + date + "}", 404, true),
-                Arguments.of("the id is not a UUID", "{\"title\":\"x\"," + date + "}", 400, false),
-                Arguments.of("the title is blank", "{\"title\":\" \"," + date + "}", 400, true),
-                Arguments.of("the audit is missing", "{\"title\":\"x\"}", 400, true),
-                Arguments.of("the audit date is missing", "{\"title\":\"x\",\"audit\":{}}", 400, true),
-                Arguments.of("the audit date is invalid", "{\"title\":\"x\",\"audit\":{\"updatedAt\":\"hier\"}}", 400, false));
+                Arguments.of("the task is unknown", "{\"title\":\"x\"," + date + "}", 404),
+                Arguments.of("the id is not a UUID", "{\"title\":\"x\"," + date + "}", 400),
+                Arguments.of("the title is blank", "{\"title\":\" \"," + date + "}", 400),
+                Arguments.of("the audit is missing", "{\"title\":\"x\"}", 400),
+                Arguments.of("the audit date is missing", "{\"title\":\"x\",\"audit\":{}}", 400),
+                Arguments.of("the audit date is invalid", "{\"title\":\"x\",\"audit\":{\"updatedAt\":\"hier\"}}", 400));
     }
 
     static Stream<Arguments> idErrors() {
         return Stream.of(
-                Arguments.of("the task is unknown", UNKNOWN, 404, true),
-                Arguments.of("the id is not a UUID", "pas-un-uuid", 400, false));
+                Arguments.of("the task is unknown", UNKNOWN, 404),
+                Arguments.of("the id is not a UUID", "pas-un-uuid", 400));
     }
 
-    private static void expectError(ResultActions result, int expected, boolean hasMessage) throws Exception {
-        result.andExpect(status().is(expected));
-        if (hasMessage) {
-            result.andExpect(jsonPath("$.message").isNotEmpty());
-        }
+    private static void expectError(ResultActions result, int expected) throws Exception {
+        result.andExpect(status().is(expected))
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(expected))
+                .andExpect(jsonPath("$.detail").isNotEmpty());
     }
 
     private static MockHttpServletRequestBuilder json(MockHttpServletRequestBuilder request, String body) {

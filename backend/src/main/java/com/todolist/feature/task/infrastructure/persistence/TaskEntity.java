@@ -12,8 +12,7 @@ import java.util.UUID;
 class TaskEntity {
 
     @Id
-    @Column(length = 36)
-    private String id;
+    private UUID id;
 
     @Column(nullable = false, length = 200)
     private String title;
@@ -31,7 +30,7 @@ class TaskEntity {
     }
 
     TaskEntity(UUID id, String title, boolean done, Instant createdAt, Instant updatedAt) {
-        this.id = id.toString();
+        this.id = id;
         this.title = title;
         this.done = done;
         this.createdAt = createdAt;
@@ -39,7 +38,7 @@ class TaskEntity {
     }
 
     UUID getId() {
-        return UUID.fromString(id);
+        return id;
     }
 
     String getTitle() {

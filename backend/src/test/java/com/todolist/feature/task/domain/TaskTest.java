@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.todolist.feature.task.domain.exception.InvalidTaskException;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
 

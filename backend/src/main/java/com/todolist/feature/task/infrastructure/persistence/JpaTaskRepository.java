@@ -23,7 +23,7 @@ class JpaTaskRepository implements TaskRepository {
 
     @Override
     public Optional<Task> findById(UUID id) {
-        return jpa.findById(id.toString()).map(TaskEntityMapper::toDomain);
+        return jpa.findById(id).map(TaskEntityMapper::toDomain);
     }
 
     @Override
@@ -33,6 +33,6 @@ class JpaTaskRepository implements TaskRepository {
 
     @Override
     public void deleteById(UUID id) {
-        jpa.deleteById(id.toString());
+        jpa.deleteById(id);
     }
 }

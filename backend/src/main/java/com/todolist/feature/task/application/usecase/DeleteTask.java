@@ -1,7 +1,7 @@
 package com.todolist.feature.task.application.usecase;
 
 import com.todolist.feature.task.application.port.TaskRepository;
-import com.todolist.feature.task.application.port.TaskNotFoundException;
+import com.todolist.feature.task.domain.exception.TaskNotFoundException;
 import java.util.UUID;
 
 public class DeleteTask {

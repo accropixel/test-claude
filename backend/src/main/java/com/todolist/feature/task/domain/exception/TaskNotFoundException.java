@@ -1,4 +1,4 @@
-package com.todolist.feature.task.application.port;
+package com.todolist.feature.task.domain.exception;
 
 import java.util.UUID;
 

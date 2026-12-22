@@ -1,5 +1,6 @@
 package com.todolist.feature.task.domain;
 
+import com.todolist.feature.task.domain.exception.InvalidTaskException;
 import java.time.Instant;
 import java.util.UUID;
 

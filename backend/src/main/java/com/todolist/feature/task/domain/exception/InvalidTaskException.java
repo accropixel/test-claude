@@ -1,4 +1,4 @@
-package com.todolist.feature.task.domain;
+package com.todolist.feature.task.domain.exception;
 
 public class InvalidTaskException extends RuntimeException {
 
